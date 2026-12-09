@@ -558,7 +558,7 @@ figcaption {
   height: clamp(10rem, 24vw, 19rem);
   object-fit: cover;
 }
-.band-act1 img { object-position: 50% 62%; }
+.band-act1 img { height: clamp(16rem, 42vw, 34rem); object-position: 50% 62%; }
 .band-act5::after {
   content: "";
   position: absolute;
