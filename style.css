@@ -903,6 +903,7 @@ figcaption {
   font-family: var(--hand);
   font-size: 8.2cqw;
   line-height: var(--line);
+  padding-top: var(--pad, 0px);
   overflow: hidden;
   hyphens: none;
   overflow-wrap: normal;

@@ -143,10 +143,17 @@
 
   function fitText(box, start, min) {
     var size = start;
+    box.style.setProperty("--pad", "0px");
     box.style.fontSize = size + "cqw";
     while (box.scrollHeight > box.clientHeight + 1 && size > min) {
       size -= 0.3;
       box.style.fontSize = size + "cqw";
+    }
+    // a short text sits a little above the middle of the ruled box, as the clerk writes it (CardWriting.cs)
+    var line = parseFloat(getComputedStyle(box).lineHeight) || 1;
+    var spare = box.clientHeight - box.scrollHeight;
+    if (spare > line * 0.5) {
+      box.style.setProperty("--pad", Math.round(spare * 0.35) + "px");
     }
   }
 
