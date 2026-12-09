@@ -19,6 +19,7 @@
   <link rel="preload" href="assets/fonts/im-fell-english-sc.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
 
@@ -84,7 +85,7 @@
 <section class="game" id="bnb" aria-labelledby="bnb-title">
 
   <div class="game-inner">
-    <header class="part-head game-head">
+    <header class="part-head game-head rise">
       <p class="part-no">Part I</p>
       <h2 class="part-title" id="bnb-title">Bureaucrats <span class="amp">&amp;</span> Broomsticks</h2>
       <p class="part-sub">A satirical fantasy roguelike deckbuilder.</p>
@@ -94,7 +95,7 @@
       </div>
     </header>
 
-    <div class="particulars">
+    <div class="particulars rise">
       <dl class="form-fields" aria-label="Particulars">
         <div><dt>Kind</dt><dd>roguelike deckbuilder</dd></div>
         <div><dt>Acts</dt><dd>five, from the City Offices to the Divine Ledger</dd></div>
@@ -127,80 +128,103 @@
 
   <div class="game-inner">
 
-    <section class="register" aria-labelledby="register-title">
+    <section class="applicants rise" aria-labelledby="register-title">
       <div class="register-sheet">
         <h3 class="register-title" id="register-title">Register of Applicants</h3>
-        <p class="register-note">Each applicant is admitted when the one before has beaten a boss.</p>
+        <p class="register-note">Each applicant is admitted when the one before has beaten a boss. Choose one to see their cards.</p>
         <ol class="register-list">
           <li>
-            <span class="reg-no">No. 1</span>
-            <span class="reg-name">The Lieutenant</span>
-            <q class="reg-flavour">New stripes on an old uniform, and always first through the door.</q>
-            <span class="reg-admit"><span class="reg-label">Admitted</span> <span class="hand">from the start</span></span>
+            <button type="button" class="reg-entry" data-hero="lieutenant" aria-pressed="true" aria-controls="hand">
+              <span class="reg-no">No. 1</span>
+              <span class="reg-name">The Lieutenant</span>
+              <q class="reg-flavour">New stripes on an old uniform, and always first through the door.</q>
+              <span class="reg-admit"><span class="reg-label">Admitted</span> <span class="hand">from the start</span></span>
+            </button>
           </li>
           <li>
-            <span class="reg-no">No. 2</span>
-            <span class="reg-name">The Sorcerer&rsquo;s Apprentice</span>
-            <q class="reg-flavour">Woke the brooms with half a spell, and cannot remember the word that stops them.</q>
-            <span class="reg-admit"><span class="reg-label">Admitted</span> <span class="hand">after the Act I boss</span></span>
+            <button type="button" class="reg-entry" data-hero="sorcerers_apprentice" aria-pressed="false" aria-controls="hand">
+              <span class="reg-no">No. 2</span>
+              <span class="reg-name">The Sorcerer&rsquo;s Apprentice</span>
+              <q class="reg-flavour">Woke the brooms with half a spell, and cannot remember the word that stops them.</q>
+              <span class="reg-admit"><span class="reg-label">Admitted</span> <span class="hand">after the Act I boss</span></span>
+            </button>
           </li>
           <li>
-            <span class="reg-no">No. 3</span>
-            <span class="reg-name">The Hedge Witch</span>
-            <q class="reg-flavour">Turns cards into ingredients and hides behind the pot when she is not cooking.</q>
-            <span class="reg-admit"><span class="reg-label">Admitted</span> <span class="hand">after the Act II boss</span></span>
+            <button type="button" class="reg-entry" data-hero="hedge_witch" aria-pressed="false" aria-controls="hand">
+              <span class="reg-no">No. 3</span>
+              <span class="reg-name">The Hedge Witch</span>
+              <q class="reg-flavour">Turns cards into ingredients and hides behind the pot when she is not cooking.</q>
+              <span class="reg-admit"><span class="reg-label">Admitted</span> <span class="hand">after the Act II boss</span></span>
+            </button>
           </li>
           <li>
-            <span class="reg-no">No. 4</span>
-            <span class="reg-name">The Bureaucrat</span>
-            <q class="reg-flavour">Armed with forms, stamps, and a fireproof sense of procedure.</q>
-            <span class="reg-admit"><span class="reg-label">Admitted</span> <span class="hand">after the Act III boss</span></span>
+            <button type="button" class="reg-entry" data-hero="bureaucrat" aria-pressed="false" aria-controls="hand">
+              <span class="reg-no">No. 4</span>
+              <span class="reg-name">The Bureaucrat</span>
+              <q class="reg-flavour">Armed with forms, stamps, and a fireproof sense of procedure.</q>
+              <span class="reg-admit"><span class="reg-label">Admitted</span> <span class="hand">after the Act III boss</span></span>
+            </button>
           </li>
           <li>
-            <span class="reg-no">No. 5</span>
-            <span class="reg-name">W&ecirc;</span>
-            <q class="reg-flavour">The god they spent on clay, come back as a swarm of bats for what was taken.</q>
-            <span class="reg-admit"><span class="reg-label">Admitted</span> <span class="hand">after the Act IV boss</span></span>
+            <button type="button" class="reg-entry" data-hero="we" aria-pressed="false" aria-controls="hand">
+              <span class="reg-no">No. 5</span>
+              <span class="reg-name">W&ecirc;</span>
+              <q class="reg-flavour">The god they spent on clay, come back as a swarm of bats for what was taken.</q>
+              <span class="reg-admit"><span class="reg-label">Admitted</span> <span class="hand">after the Act IV boss</span></span>
+            </button>
           </li>
         </ol>
         <img class="register-seal" src="assets/img/wax-seal.webp" alt="" width="243" height="243" loading="lazy">
       </div>
-      <img class="register-cardback" src="assets/img/card-back.webp" alt="The card back of Bureaucrats &amp; Broomsticks: B&amp;B written in a pale eye inside a whirl of quill strokes." width="536" height="760" loading="lazy" decoding="async">
+
+      <div class="desk">
+        <p class="desk-caption" id="hand-caption" aria-live="polite">Five cards of <span data-hand-name>The Lieutenant</span></p>
+        <div class="hand-wrap">
+          <img class="deck" src="assets/img/card-back.webp" alt="" width="536" height="760" loading="lazy">
+          <ol class="cardhand" id="hand" aria-labelledby="hand-caption"></ol>
+        </div>
+        <p class="desk-help">
+          <span class="desk-help-js">Click a card to improve it, as a rest site does: the clerk strikes out the old numbers
+          and seals it. Hover or tap an underlined word for what it means.</span>
+          <noscript>The cards need JavaScript.</noscript>
+        </p>
+        <button type="button" class="improve-all" aria-pressed="false">Improve all five</button>
+      </div>
     </section>
 
-    <section class="acts" aria-labelledby="acts-title">
+    <section class="acts rise" aria-labelledby="acts-title">
       <h3 class="section-h" id="acts-title">The Five Acts</h3>
-      <p class="section-note">Each act draws its map anew for every run, as a plan of its own paths and rooms.</p>
+      <p class="section-note">Each act draws its map anew for every run, as a plan of its own paths and rooms. Open one to look closer.</p>
       <ol class="acts-strip">
         <li class="act">
-          <img src="assets/img/map-act-1.webp" alt="Map of Act I: a walled old town on a field plan, rooms linked by streets." width="622" height="1116" loading="lazy" decoding="async">
+          <button type="button" class="act-open" aria-label="Open this map large"><img src="assets/img/map-act-1.webp" alt="Map of Act I: a walled old town on a field plan, rooms linked by streets." width="622" height="1116" loading="lazy" decoding="async"></button>
           <span class="act-no">Act I</span><span class="act-name">The Old City Offices</span>
         </li>
         <li class="act">
-          <img src="assets/img/map-act-2.webp" alt="Map of Act II: the ground plan of a vast archive building with halls and stacks." width="620" height="1171" loading="lazy" decoding="async">
+          <button type="button" class="act-open" aria-label="Open this map large"><img src="assets/img/map-act-2.webp" alt="Map of Act II: the ground plan of a vast archive building with halls and stacks." width="620" height="1171" loading="lazy" decoding="async"></button>
           <span class="act-no">Act II</span><span class="act-name">The Endless Archives</span>
         </li>
         <li class="act">
-          <img src="assets/img/map-act-3.webp" alt="Map of Act III: winding paths through green woodland drawn on stained paper." width="640" height="1262" loading="lazy" decoding="async">
+          <button type="button" class="act-open" aria-label="Open this map large"><img src="assets/img/map-act-3.webp" alt="Map of Act III: winding paths through green woodland drawn on stained paper." width="640" height="1262" loading="lazy" decoding="async"></button>
           <span class="act-no">Act III</span><span class="act-name">The Green Docket</span>
         </li>
         <li class="act">
-          <img src="assets/img/map-act-4.webp" alt="Map of Act IV: a grid of rooms on papyrus between hieroglyphic columns." width="640" height="1454" loading="lazy" decoding="async">
+          <button type="button" class="act-open" aria-label="Open this map large"><img src="assets/img/map-act-4.webp" alt="Map of Act IV: a grid of rooms on papyrus between hieroglyphic columns." width="640" height="1454" loading="lazy" decoding="async"></button>
           <span class="act-no">Act IV</span><span class="act-name">The Licensing Labyrinth</span>
         </li>
         <li class="act act-dark">
-          <img src="assets/img/map-act-5.webp" alt="Map of Act V: three clay tablet fragments on a thread in darkness." width="640" height="1134" loading="lazy" decoding="async">
+          <button type="button" class="act-open" aria-label="Open this map large"><img src="assets/img/map-act-5.webp" alt="Map of Act V: three clay tablet fragments on a thread in darkness." width="640" height="1134" loading="lazy" decoding="async"></button>
           <span class="act-no">Act V</span><span class="act-name">The Divine Ledger</span>
         </li>
       </ol>
     </section>
 
-    <figure class="plate plate-paper">
+    <figure class="plate plate-paper rise">
       <img src="assets/img/bnb-map-screen.webp" alt="The game screen at the start of a run: the Act I map with fight, treasure, shop, ambush and event rooms, a legend of room types, health and gold." width="1240" height="999" loading="lazy" decoding="async">
       <figcaption>The start of a run in the game: choose a path through the Old City Offices.</figcaption>
     </figure>
 
-    <section class="play" aria-labelledby="play-title">
+    <section class="play rise" aria-labelledby="play-title">
       <h3 class="section-h" id="play-title">How to Play It</h3>
       <div class="play-grid">
         <div class="play-item">
@@ -235,13 +259,13 @@
 <section class="engine" id="roguedeck" aria-labelledby="roguedeck-title">
   <div class="engine-inner">
 
-    <header class="part-head">
+    <header class="part-head rise">
       <p class="part-no">Part II</p>
       <h2 class="part-title" id="roguedeck-title">RogueDeck Core</h2>
       <p class="part-sub">The engine underneath Bureaucrats &amp; Broomsticks: deterministic, modular, written in C#.</p>
     </header>
 
-    <div class="engine-core">
+    <div class="engine-core rise">
       <div class="engine-text">
         <p>
           RogueDeck Core runs the fights and the whole run around them: cards, statuses, enemies,
@@ -282,7 +306,7 @@
       </figure>
     </div>
 
-    <dl class="datasheet" aria-label="RogueDeck Core at a glance">
+    <dl class="datasheet rise" aria-label="RogueDeck Core at a glance">
       <div><dt>Language</dt><dd>C# on .NET 10</dd></div>
       <div><dt>Frontend</dt><dd>Godot 4 (.NET)</dd></div>
       <div><dt>Content</dt><dd>one versioned JSON blueprint per game</dd></div>
@@ -309,7 +333,7 @@
     <h2 class="colophon-title">Colophon</h2>
     <p class="colophon-maker">Bureaucrats &amp; Broomsticks and RogueDeck Core are made by Derin&nbsp;Rausch.</p>
 
-    <div class="colophon-cols">
+    <div class="colophon-cols rise">
       <div>
         <h3>Write to Derin Rausch</h3>
         <ul class="mail">
@@ -352,6 +376,25 @@
   </div>
 </footer>
 
+<dialog class="lightbox" aria-labelledby="lightbox-caption">
+  <figure>
+    <img src="" alt="" class="lightbox-img">
+    <figcaption id="lightbox-caption"></figcaption>
+  </figure>
+  <button type="button" class="lightbox-prev" aria-label="Previous act">&#8592;</button>
+  <button type="button" class="lightbox-next" aria-label="Next act">&#8594;</button>
+  <button type="button" class="lightbox-close" aria-label="Close">&#10005;</button>
+</dialog>
+
+<nav class="float-nav" aria-label="Sections">
+  <a class="float-home" href="#top"><img src="assets/img/mvf-emblem.webp" alt="" width="240" height="192"><span>Moonvine Forge</span></a>
+  <ul>
+    <li><a href="#bnb" data-section="bnb">Bureaucrats &amp; Broomsticks</a></li>
+    <li><a href="#roguedeck" data-section="roguedeck">RogueDeck Core</a></li>
+    <li><a href="#colophon" data-section="colophon">Contact</a></li>
+  </ul>
+</nav>
+
 <svg class="defs" aria-hidden="true" focusable="false" width="0" height="0">
   <filter id="ink-wear" x="-10%" y="-10%" width="120%" height="120%">
     <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="noise"/>
@@ -360,6 +403,7 @@
   </filter>
 </svg>
 
+<script src="assets/cards.js" defer></script>
 <script src="assets/site.js" defer></script>
 <script src="assets/visitor-counter.js" defer></script>
 <script data-goatcounter="https://moonvineforge.goatcounter.com/count" async src="assets/count.js"></script>
