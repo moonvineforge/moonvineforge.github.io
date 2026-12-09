@@ -157,18 +157,33 @@
     }
   }
 
-  function fitName(name) {
+  // the name is fitted by its INK, not by its advance: the clerk's hand ends a word with a long tail
+  // (Insubordination) that reaches past the letters' advance width
+  var measure = document.createElement("canvas").getContext("2d");
+  function ink(text, px) {
+    measure.font = px + 'px "Clerk of Boston"';
+    var m = measure.measureText(text);
+    var left = m.actualBoundingBoxLeft || 0;
+    var right = m.actualBoundingBoxRight || m.width;
+    return { width: left + right, centre: (right - left) / 2, advance: m.width };
+  }
+
+  function fitName(name, cardWidth) {
     var span = name.firstChild;
+    var room = name.clientWidth * 0.94;
     var size = 9.7;
+    var px = size * cardWidth / 100;
+    var m = ink(span.textContent, px);
+    while (m.width > room && size > 5.2) {
+      size -= 0.2;
+      px = size * cardWidth / 100;
+      m = ink(span.textContent, px);
+    }
     name.style.fontSize = size + "cqw";
-    span.style.transform = "";
-    while (span.offsetWidth > name.clientWidth * 0.96 && size > 5.2) {
-      size -= 0.3;
-      name.style.fontSize = size + "cqw";
-    }
-    if (span.offsetWidth > name.clientWidth * 0.96) {
-      span.style.transform = "scaleX(" + (name.clientWidth * 0.96 / span.offsetWidth).toFixed(3) + ")";
-    }
+    var squeeze = m.width > room ? room / m.width : 1;
+    // the span is centred by its advance; move it so its ink is centred instead
+    var shift = (m.advance / 2 - m.centre) * squeeze;
+    span.style.transform = "translateX(" + shift.toFixed(1) + "px)" + (squeeze < 1 ? " scaleX(" + squeeze.toFixed(3) + ")" : "");
   }
 
   function makeCard(data) {
@@ -218,7 +233,7 @@
       hit.setAttribute("aria-label", data.name + ". " + data.kind + ", costs " + cost + ". " +
         (improved ? data.plusText : data.text) + (improved ? " Improved; press to take it back." : " Press to improve it."));
       fitText(text, 8.2, 4.8);
-      fitName(name);
+      fitName(name, button.clientWidth);
     }
     hit.addEventListener("click", function () {
       render(!button.classList.contains("is-improved"));

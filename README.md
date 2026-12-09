@@ -23,6 +23,12 @@ It writes `assets/cards.js` (names, costs, rarity, kind, rules and improved rule
 explanation of every term in them). The chosen cards are listed at the top of the script. The card
 pictures are not done yet, so the picture box carries an "Illustration pending" stamp.
 
+## The paper
+
+Part I is set on the same rag paper as the cards. `tools/make-paper-tile.py` (numpy, Pillow) writes
+`assets/img/paper-tile.webp`, a seamless 1024 px tile made with the layers of the game's card paper
+(bnb-godot `assets/cards/paper/make_paper.py`): base tone, soft clouds, fibre, grain and foxing.
+
 ## Assets
 
 - `assets/fonts`: IM Fell English, EB Garamond and IBM Plex Mono (SIL Open Font License 1.1, licence
