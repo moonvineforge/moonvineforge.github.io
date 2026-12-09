@@ -456,6 +456,25 @@
     }
   }
 
+  // ------------------------------------------------------------------ itch.io's own widget, once switched on
+
+  var itch = document.querySelector('.itch-box[data-itch-embed="on"]');
+  if (itch) {
+    var frame = document.createElement("iframe");
+    frame.src = "https://itch.io/embed/" + itch.getAttribute("data-itch-id") +
+      "?linkback=true&bg_color=e9dcbf&fg_color=2a2119&link_color=a3271c&border_color=8a6b45";
+    frame.width = "552";
+    frame.height = "167";
+    frame.title = "Bureaucrats & Broomsticks on itch.io";
+    frame.loading = "lazy";
+    var fallback = document.createElement("a");
+    fallback.href = itch.getAttribute("data-itch-url");
+    fallback.textContent = "Bureaucrats & Broomsticks on itch.io";
+    frame.appendChild(fallback);
+    itch.innerHTML = "";
+    itch.appendChild(frame);
+  }
+
   document.querySelectorAll("[data-year]").forEach(function (node) {
     node.textContent = String(new Date().getFullYear());
   });

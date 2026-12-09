@@ -542,6 +542,46 @@ figcaption {
 .intro .links-row { margin-top: 1.6rem; align-items: baseline; font-size: 1rem; }
 .intro-note { font-style: italic; color: var(--ink-soft); }
 
+/* the itch.io widget: drawn here while the itch page is closed, itch's own iframe once it is public */
+.itch-box { margin-top: 1.8rem; max-width: 36rem; font-size: 1rem; line-height: 1.35; }
+.itch-box iframe { display: block; width: 100%; max-width: 552px; height: 167px; border: 0; }
+.itch-card {
+  display: flex;
+  gap: 1rem;
+  padding: 0.6rem;
+  background: rgba(255, 250, 238, 0.45);
+  border: 1px solid rgba(42, 33, 25, 0.35);
+  box-shadow: 0 10px 22px -14px rgba(60, 40, 15, 0.55);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.2s;
+}
+.itch-card:hover { transform: translateY(-2px); box-shadow: 0 14px 26px -14px rgba(60, 40, 15, 0.7); }
+.itch-cover { flex: 0 0 auto; width: 11.5rem; height: auto; align-self: center; border: 1px solid rgba(42, 33, 25, 0.25); }
+.itch-body { display: flex; flex-direction: column; min-width: 0; padding: 0.15rem 0.2rem 0.1rem 0; }
+.itch-title { font-family: var(--display); font-size: 1.45rem; line-height: 1.1; }
+.itch-by { font-size: 0.88rem; color: var(--ink-soft); }
+.itch-line { margin-top: 0.45rem; font-style: italic; font-size: 0.98rem; color: var(--ink-soft); }
+.itch-foot { display: flex; align-items: center; gap: 0.9rem; margin-top: auto; padding-top: 0.6rem; flex-wrap: wrap; }
+.itch-button {
+  padding: 0.45rem 0.85rem 0.4rem;
+  background: var(--stamp);
+  color: #f3ead6;
+  font-family: var(--caps);
+  font-size: 0.98rem;
+  letter-spacing: 0.04em;
+}
+.itch-card:hover .itch-button { background: #8a1f16; }
+.itch-meta { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.04em; line-height: 1.5; color: var(--ink-soft); }
+@media (max-width: 520px) {
+  .itch-card { gap: 0.7rem; }
+  .itch-cover { width: 7.4rem; align-self: flex-start; }
+  .itch-title { font-size: 1.15rem; }
+  .itch-line { font-size: 0.9rem; }
+  .itch-button { font-size: 0.88rem; }
+}
+@media (prefers-reduced-motion: reduce) { .itch-card { transition: none; } }
+
 .dropcap::first-letter {
   float: left;
   margin: 0.08em 0.12em 0 0;

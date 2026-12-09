@@ -109,10 +109,24 @@
         Enemies show what they are about to do, elites guard the way, and gods wait at the end of it. In
         between there are events, shops, rest sites and relics, and the paperwork never quite runs out.
       </p>
-      <ul class="links links-row">
-        <li><a class="link-primary" href="https://moonvine-forge.itch.io/bnb-alpha" data-goatcounter-click="out-itch-top">Download the alpha on itch.io <span aria-hidden="true">&#8599;</span></a></li>
-        <li><span class="intro-note">Windows and Linux &middot; closed alpha, password on request</span></li>
-      </ul>
+      <!-- The itch.io widget. While the itch page is password-protected, itch answers the embed with "Not found",
+           so this box is drawn here and loads nothing from itch.io. When the page is public, set
+           data-itch-embed="on": site.js then puts itch's own widget (game 5044391) in its place. Switching it on
+           also needs the itch.io section of datenschutz.html (commented out there) to be switched on. -->
+      <div class="itch-box" data-itch-embed="off" data-itch-id="5044391" data-itch-url="https://moonvine-forge.itch.io/bnb-alpha">
+        <a class="itch-card" href="https://moonvine-forge.itch.io/bnb-alpha" data-goatcounter-click="out-itch-widget">
+          <img class="itch-cover" src="assets/img/itch-cover.webp" alt="" width="630" height="500" loading="lazy">
+          <span class="itch-body">
+            <span class="itch-title">Bureaucrats &amp; Broomsticks</span>
+            <span class="itch-by">by Derin Rausch</span>
+            <span class="itch-line">A satirical fantasy roguelike deckbuilder.</span>
+            <span class="itch-foot">
+              <span class="itch-button">Download on itch.io</span>
+              <span class="itch-meta">Windows &middot; Linux<br>closed alpha, password on request</span>
+            </span>
+          </span>
+        </a>
+      </div>
     </div>
   </div>
 

@@ -23,6 +23,14 @@ It writes `assets/cards.js` (names, costs, rarity, kind, rules and improved rule
 explanation of every term in them). The chosen cards are listed at the top of the script. The card
 pictures are not done yet, so the picture box carries an "Illustration pending" stamp.
 
+## The itch.io widget
+
+The game section shows a widget for the itch.io page (game 5044391). While that page is
+password-protected, itch answers its embed with "Not found", so `index.html` draws the widget itself
+(`.itch-box`, cover in `assets/img/itch-cover.webp`) and loads nothing from itch.io. When the itch page is
+public, set `data-itch-embed="on"` on `.itch-box`: `assets/site.js` then puts itch's own iframe in its place.
+The itch.io section of `datenschutz.html` is prepared as an HTML comment and must be switched on with it.
+
 ## The paper
 
 Part I is set on the same rag paper as the cards. `tools/make-paper-tile.py` (numpy, Pillow) writes
