@@ -34,9 +34,11 @@ Part I is set on the same rag paper as the cards. `tools/make-paper-tile.py` (nu
 - `assets/fonts`: IM Fell English, EB Garamond and IBM Plex Mono (SIL Open Font License 1.1, licence
   texts next to the files), subset to Latin and converted to WOFF2; Clerk of Boston from the game
   (bnb-godot `theme/font`).
-- `assets/img`: act maps, card back, stamp ring, wax seal and paper from bnb-godot, and in
-  `assets/img/card` the layers of a paper card (paper, form, stamps, title rule, seal); fight backgrounds
-  made from public-domain paintings (Luke Fildes, Étienne Trouvelot); a screenshot of the game.
+- `assets/img`: card back, stamp ring, wax seal and paper from bnb-godot; in `assets/img/card` the layers
+  of a paper card (paper, form, stamps, title rule, seal); in `assets/img/rooms` the map's room tokens;
+  `map-act-3-rooms.webp`, the whole Act III map of one run with its 57 rooms, rendered by the game's
+  MapView at twice its size; fight backgrounds made from public-domain paintings (Luke Fildes, Étienne
+  Trouvelot).
   Credits for third-party material are in the colophon at the end of `index.html`.
 - `assets/count.js`: a local copy of the GoatCounter client (ISC licence). Statistics go to
   moonvineforge.goatcounter.com; outbound links carry `data-goatcounter-click`.

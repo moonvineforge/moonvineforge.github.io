@@ -187,57 +187,51 @@
       </div>
     </section>
 
-    <section class="acts rise" aria-labelledby="acts-title">
-      <h3 class="section-h" id="acts-title">The Five Acts</h3>
-      <p class="section-note">Each act draws its map anew for every run, as a plan of its own paths and rooms. Open one to look closer.</p>
-      <ol class="acts-strip">
-        <li class="act">
-          <button type="button" class="act-open" aria-label="Open this map large"><img src="assets/img/map-act-1.webp" alt="Map of Act I: a walled old town on a field plan, rooms linked by streets." width="622" height="1116" loading="lazy" decoding="async"></button>
-          <span class="act-no">Act I</span><span class="act-name">The Old City Offices</span>
-        </li>
-        <li class="act">
-          <button type="button" class="act-open" aria-label="Open this map large"><img src="assets/img/map-act-2.webp" alt="Map of Act II: the ground plan of a vast archive building with halls and stacks." width="620" height="1171" loading="lazy" decoding="async"></button>
-          <span class="act-no">Act II</span><span class="act-name">The Endless Archives</span>
-        </li>
-        <li class="act">
-          <button type="button" class="act-open" aria-label="Open this map large"><img src="assets/img/map-act-3.webp" alt="Map of Act III: winding paths through green woodland drawn on stained paper." width="640" height="1262" loading="lazy" decoding="async"></button>
-          <span class="act-no">Act III</span><span class="act-name">The Green Docket</span>
-        </li>
-        <li class="act">
-          <button type="button" class="act-open" aria-label="Open this map large"><img src="assets/img/map-act-4.webp" alt="Map of Act IV: a grid of rooms on papyrus between hieroglyphic columns." width="640" height="1454" loading="lazy" decoding="async"></button>
-          <span class="act-no">Act IV</span><span class="act-name">The Licensing Labyrinth</span>
-        </li>
-        <li class="act act-dark">
-          <button type="button" class="act-open" aria-label="Open this map large"><img src="assets/img/map-act-5.webp" alt="Map of Act V: three clay tablet fragments on a thread in darkness." width="640" height="1134" loading="lazy" decoding="async"></button>
-          <span class="act-no">Act V</span><span class="act-name">The Divine Ledger</span>
-        </li>
-      </ol>
-    </section>
+    <section class="route rise" aria-labelledby="route-title">
+      <figure class="route-map">
+        <button type="button" class="act-open" aria-label="Open the Act III map large">
+          <img src="assets/img/map-act-3-rooms.webp" alt="The whole map of Act III, The Green Docket: a forest plan on stained paper with 57 rooms on winding paths, from the first fights at the top down to the boss at the bottom." width="1280" height="2524" loading="lazy" decoding="async">
+        </button>
+        <figcaption>Act&nbsp;III, The Green Docket, as one run laid it out: 57 rooms from the top of the sheet to the boss at its foot.</figcaption>
+      </figure>
 
-    <figure class="plate plate-paper rise">
-      <img src="assets/img/bnb-map-screen.webp" alt="The game screen at the start of a run: the Act I map with fight, treasure, shop, ambush and event rooms, a legend of room types, health and gold." width="1240" height="999" loading="lazy" decoding="async">
-      <figcaption>The start of a run in the game: choose a path through the Old City Offices.</figcaption>
-    </figure>
+      <div class="route-text">
+        <h3 class="section-h" id="route-title">The Way Through</h3>
+        <p>
+          Every act draws a new map for every run, as a plan of its own paths and rooms. You choose the
+          next room among the ones your path reaches; what is on the way decides what you can afford at the end.
+        </p>
+        <ol class="acts-list">
+          <li><span class="act-no">Act I</span> The Old City Offices</li>
+          <li><span class="act-no">Act II</span> The Endless Archives</li>
+          <li><span class="act-no">Act III</span> The Green Docket</li>
+          <li><span class="act-no">Act IV</span> The Licensing Labyrinth</li>
+          <li><span class="act-no">Act V</span> The Divine Ledger</li>
+        </ol>
+        <ul class="legend" aria-label="The rooms on the map">
+            <li><img src="assets/img/rooms/combat.webp" alt="" width="96" height="96" loading="lazy"><span><b>Fight</b> A fight.</span></li>
+            <li><img src="assets/img/rooms/multi-combat.webp" alt="" width="96" height="96" loading="lazy"><span><b>Ambush</b> Several of them at once.</span></li>
+            <li><img src="assets/img/rooms/elite.webp" alt="" width="96" height="96" loading="lazy"><span><b>Elite</b> A hard fight, and a better reward.</span></li>
+            <li><img src="assets/img/rooms/boss.webp" alt="" width="96" height="96" loading="lazy"><span><b>Boss</b> The one who ends the act.</span></li>
+            <li><img src="assets/img/rooms/event.webp" alt="" width="96" height="96" loading="lazy"><span><b>Unknown</b> A door. No telling what is behind it.</span></li>
+            <li><img src="assets/img/rooms/shop.webp" alt="" width="96" height="96" loading="lazy"><span><b>Shop</b> Cards, relics, and having a card struck from the deck.</span></li>
+            <li><img src="assets/img/rooms/rest.webp" alt="" width="96" height="96" loading="lazy"><span><b>Rest</b> Recover, or improve a card.</span></li>
+            <li><img src="assets/img/rooms/treasure.webp" alt="" width="96" height="96" loading="lazy"><span><b>Treasure</b> Something is filed here. Probably.</span></li>
+        </ul>
 
-    <section class="play rise" aria-labelledby="play-title">
-      <h3 class="section-h" id="play-title">How to Play It</h3>
-      <div class="play-grid">
-        <div class="play-item">
-          <p class="play-label">The alpha</p>
+        <div class="play" aria-labelledby="play-title">
+          <h3 class="section-h" id="play-title">How to Play It</h3>
           <p>
             Builds for Windows and Linux are on itch.io. While the alpha is closed the page asks for a
             password; write to <span class="mail-text">contact (at) moonvineforge.com</span> to get it.
           </p>
           <p><a class="link-primary" href="https://moonvine-forge.itch.io/bnb-alpha" data-goatcounter-click="out-itch">Bureaucrats &amp; Broomsticks on itch.io <span aria-hidden="true">&#8599;</span></a></p>
-        </div>
-        <div class="play-item">
-          <p class="play-label">The source</p>
-          <p>The content, the frontend and recorded test runs are public.</p>
-          <ul class="links links-row">
-            <li><a href="https://github.com/Paranoidgrinch/bnb-content" data-goatcounter-click="out-bnb-content">bnb-content <span aria-hidden="true">&#8599;</span></a></li>
-            <li><a href="https://github.com/Paranoidgrinch/bnb-godot" data-goatcounter-click="out-bnb-godot">bnb-godot <span aria-hidden="true">&#8599;</span></a></li>
-            <li><a href="https://github.com/Paranoidgrinch/bnb-runs" data-goatcounter-click="out-bnb-runs">bnb-runs <span aria-hidden="true">&#8599;</span></a></li>
-          </ul>
+          <p class="play-source">
+            The content, the frontend and recorded test runs are public:
+            <a href="https://github.com/Paranoidgrinch/bnb-content" data-goatcounter-click="out-bnb-content">bnb-content</a>,
+            <a href="https://github.com/Paranoidgrinch/bnb-godot" data-goatcounter-click="out-bnb-godot">bnb-godot</a>,
+            <a href="https://github.com/Paranoidgrinch/bnb-runs" data-goatcounter-click="out-bnb-runs">bnb-runs</a>.
+          </p>
         </div>
       </div>
     </section>
@@ -376,8 +370,6 @@
     <img src="" alt="" class="lightbox-img">
     <figcaption id="lightbox-caption"></figcaption>
   </figure>
-  <button type="button" class="lightbox-prev" aria-label="Previous act">&#8592;</button>
-  <button type="button" class="lightbox-next" aria-label="Next act">&#8594;</button>
   <button type="button" class="lightbox-close" aria-label="Close">&#10005;</button>
 </dialog>
 

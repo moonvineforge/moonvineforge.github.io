@@ -82,21 +82,16 @@
   function writeWords(target, text, terms, was) {
     var names = Object.keys(terms).sort(function (a, b) { return b.length - a.length; });
     var tokens = text.split(/(\s+)/);
-    var old = was ? was.split(/(\s+)/) : null;
-    var plan = was ? diff(old.filter(isWord), tokens.filter(isWord)) : null;
+    var plan = was ? diff(was.split(/\s+/).filter(isWord), tokens.filter(isWord)) : null;
     var wi = 0;
     var html = [];
     tokens.forEach(function (token) {
       if (!isWord(token)) { html.push(token); return; }
       var step = plan ? plan[wi] : null;
       wi += 1;
-      if (step && step.kind === "fix") {
-        html.push('<span class="fix"><s>' + esc(step.old) + "</s> <ins>" + esc(token) + "</ins></span>");
-      } else if (step && step.kind === "add") {
-        html.push('<ins class="added">' + esc(token) + "</ins>");
-      } else {
-        html.push(esc(token));
-      }
+      if (step && step.kind === "fix") html.push(correction(step.old, token));
+      else if (step && step.kind === "add") html.push('<ins class="added">' + esc(token) + "</ins>");
+      else html.push(esc(token));
     });
     var joined = html.join("");
     // mark the terms in what was written (outside the tags)
@@ -106,12 +101,29 @@
         var open = whole.lastIndexOf("<", offset);
         var close = whole.lastIndexOf(">", offset);
         if (open > close) return all; // inside a tag
-        if (/data-term="[^"]*$/.test(whole.slice(0, offset))) return all;
         return before + '<span class="term" tabindex="0" data-term="' + esc(name) + '" data-rules="' +
           esc(terms[name]) + '">' + word + "</span>";
       });
     });
     target.innerHTML = joined;
+  }
+
+  // one changed word: what the two have in common at the front and back stays as written, the part between is
+  // struck out and the new part written after it in the correction ink ("+8)." -> "+12)." strikes only the 8)
+  function correction(old, now) {
+    var pre = 0;
+    while (pre < old.length && pre < now.length && old[pre] === now[pre]) pre += 1;
+    // a number is struck whole: never keep half of one
+    while (pre > 0 && /\d/.test(old[pre - 1]) && (/\d/.test(old[pre] || "") || /\d/.test(now[pre] || ""))) pre -= 1;
+    var post = 0;
+    while (post < old.length - pre && post < now.length - pre &&
+      old[old.length - 1 - post] === now[now.length - 1 - post]) post += 1;
+    while (post > 0 && /\d/.test(old[old.length - post]) &&
+      (/\d/.test(old[old.length - post - 1] || "") || /\d/.test(now[now.length - post - 1] || ""))) post -= 1;
+    return esc(now.slice(0, pre)) +
+      '<span class="fix"><s>' + esc(old.slice(pre, old.length - post)) + "</s><ins>" +
+      esc(now.slice(pre, now.length - post)) + "</ins></span>" +
+      esc(now.slice(now.length - post));
   }
 
   function isWord(t) { return t.length > 0 && !/^\s+$/.test(t); }
@@ -330,34 +342,22 @@
     }
   }
 
-  // ------------------------------------------------------------------ the act maps, large
+  // ------------------------------------------------------------------ the act map, large
 
   var box = document.querySelector(".lightbox");
-  var openers = Array.prototype.slice.call(document.querySelectorAll(".act-open"));
-  if (box && openers.length && typeof box.showModal === "function") {
+  var opener = document.querySelector(".act-open");
+  if (box && opener && typeof box.showModal === "function") {
     var big = box.querySelector(".lightbox-img");
     var caption = box.querySelector("figcaption");
-    var at = 0;
-    var show = function (i) {
-      at = (i + openers.length) % openers.length;
-      var act = openers[at].closest(".act");
-      var img = openers[at].querySelector("img");
+    opener.addEventListener("click", function () {
+      var img = opener.querySelector("img");
       big.src = img.currentSrc || img.src;
       big.alt = img.alt;
-      caption.innerHTML = "<span>" + esc(act.querySelector(".act-no").textContent) + "</span>" +
-        esc(act.querySelector(".act-name").textContent);
-    };
-    openers.forEach(function (b, i) {
-      b.addEventListener("click", function () { show(i); box.showModal(); });
+      caption.innerHTML = "<span>Act III</span>The Green Docket";
+      box.showModal();
     });
-    box.querySelector(".lightbox-prev").addEventListener("click", function () { show(at - 1); });
-    box.querySelector(".lightbox-next").addEventListener("click", function () { show(at + 1); });
     box.querySelector(".lightbox-close").addEventListener("click", function () { box.close(); });
     box.addEventListener("click", function (e) { if (e.target === box) box.close(); });
-    box.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowLeft") show(at - 1);
-      if (e.key === "ArrowRight") show(at + 1);
-    });
   }
 
   // ------------------------------------------------------------------ the rule example in Part II

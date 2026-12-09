@@ -110,11 +110,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 .cover {
   position: relative;
-  min-height: 100vh;
-  min-height: 100svh;
   display: flex;
   flex-direction: column;
-  padding: 1.4rem clamp(1.2rem, 4vw, 3rem) 4rem;
+  padding: 1.4rem clamp(1.2rem, 4vw, 3rem) 3.4rem;
   overflow: hidden;
   isolation: isolate;
   background:
@@ -170,7 +168,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   width: 100%;
   max-width: 46rem;
   margin: 0 auto;
-  padding-top: clamp(1.5rem, 5vh, 3.5rem);
+  padding-top: clamp(1rem, 3vh, 2.2rem);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -178,8 +176,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 
 .cover-emblem {
-  width: min(24rem, 72vw);
-  margin-bottom: 1.6rem;
+  width: min(17rem, 60vw);
+  margin-bottom: 1.2rem;
   filter: drop-shadow(0 0 40px rgba(228, 225, 216, 0.08));
   animation: moonrise 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
@@ -210,7 +208,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .fleuron {
   display: flex; align-items: center; gap: 0.9rem;
   width: min(18rem, 70%);
-  margin: 2.2rem auto 1.6rem;
+  margin: 1.6rem auto 1.1rem;
   color: var(--moon-faint);
   font-size: 1.3rem;
 }
@@ -251,7 +249,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /* ---------- Shared part headings ---------- */
 
-.part-head { margin-bottom: clamp(2rem, 4vw, 3.4rem); }
+.part-head { margin-bottom: clamp(1.4rem, 3vw, 2.4rem); }
 .part-no {
   margin: 0 0 0.6rem;
   font-family: var(--mono);
@@ -263,7 +261,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   margin: 0;
   font-family: var(--display);
   font-weight: 400;
-  font-size: clamp(2.6rem, 1.2rem + 6vw, 5.4rem);
+  font-size: clamp(2.5rem, 1.2rem + 5vw, 4.6rem);
   line-height: 0.98;
   letter-spacing: -0.005em;
 }
@@ -294,7 +292,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .engine-inner {
   max-width: var(--page);
   margin: 0 auto;
-  padding: clamp(4rem, 9vw, 7.5rem) clamp(1.2rem, 4vw, 3rem);
+  padding: clamp(3rem, 6vw, 4.8rem) clamp(1.2rem, 4vw, 3rem);
 }
 .engine .part-no { color: var(--sage); }
 .engine .part-title { color: #eef1ea; }
@@ -429,7 +427,7 @@ figcaption {
 .datasheet {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  margin: clamp(3rem, 6vw, 4.5rem) 0;
+  margin: clamp(2.2rem, 4vw, 3.2rem) 0 2rem;
   border-top: 1px solid rgba(168, 200, 138, 0.3);
   border-bottom: 1px solid rgba(168, 200, 138, 0.3);
 }
@@ -500,7 +498,7 @@ figcaption {
 .game-inner {
   max-width: var(--page);
   margin: 0 auto;
-  padding: clamp(4rem, 8vw, 6.5rem) clamp(1.2rem, 4vw, 3rem);
+  padding: clamp(2.8rem, 5vw, 4.2rem) clamp(1.2rem, 4vw, 3rem);
 }
 .game-inner + .band, .band + .game-inner { margin-top: 0; }
 
@@ -557,7 +555,7 @@ figcaption {
 .band { position: relative; margin: 0; background: #000; }
 .band img {
   width: 100%;
-  height: clamp(16rem, 42vw, 34rem);
+  height: clamp(10rem, 24vw, 19rem);
   object-fit: cover;
 }
 .band-act1 img { object-position: 50% 62%; }
@@ -603,7 +601,7 @@ figcaption {
   align-items: center;
   /* wider than the text column: a hand of five needs the room */
   width: min(88rem, 100vw - 2.4rem);
-  margin: 0 0 clamp(4rem, 8vw, 6rem) calc((100% - min(88rem, 100vw - 2.4rem)) / 2);
+  margin: 0 0 clamp(2.8rem, 5vw, 4rem) calc((100% - min(88rem, 100vw - 2.4rem)) / 2);
 }
 .register-sheet {
   position: relative;
@@ -824,7 +822,8 @@ figcaption {
   line-height: 1;
   padding-top: 1cqw;
 }
-.pcard-stamp s { font-size: 0.6em; text-decoration-thickness: 0.08em; margin-right: 0.05em; opacity: 0.8; }
+.pcard-stamp s { position: relative; font-size: 0.6em; text-decoration: none; margin-right: 0.12em; opacity: 0.7; }
+.pcard-stamp s::after { content: ""; position: absolute; left: -0.1em; right: -0.1em; top: 50%; border-top: 0.1em solid #2c1c12; transform: rotate(-14deg); }
 .pcard-stamp ins { text-decoration: none; color: #1e284e; }
 .pcard-name {
   position: absolute;
@@ -898,7 +897,22 @@ figcaption {
   );
   background-position: 0 calc(var(--pad, 0px) + 0.12em);
 }
-.pcard-text .fix s { text-decoration-thickness: 0.07em; text-decoration-color: #2c1c12; }
+/* a corrected number: the old one struck through on a slant, a gap, the new one in blue-black (CardWriting.cs) */
+.pcard-text .fix s {
+  position: relative;
+  margin-right: 0.22em;
+  text-decoration: none;
+  opacity: 0.7;
+}
+.pcard-text .fix s::after {
+  content: "";
+  position: absolute;
+  left: -0.12em;
+  right: -0.12em;
+  top: 50%;
+  border-top: 0.08em solid #2c1c12;
+  transform: rotate(-14deg);
+}
 .pcard-text .fix ins, .pcard-text ins.added { text-decoration: none; color: #1e284e; }
 .term {
   position: relative;
@@ -947,77 +961,74 @@ figcaption {
 .tip.is-shown { opacity: 1; transform: none; }
 .tip b { font-family: var(--caps); font-weight: 400; letter-spacing: 0.04em; }
 
-/* the five acts */
+/* the way through: the whole Act III map beside the acts, the rooms and how to play */
 .section-h {
   margin: 0;
   font-family: var(--caps);
   font-weight: 400;
-  font-size: clamp(1.8rem, 1.2rem + 1.8vw, 2.6rem);
+  font-size: clamp(1.7rem, 1.2rem + 1.5vw, 2.3rem);
   letter-spacing: 0.04em;
 }
-.section-note { margin: 0.4rem 0 2rem; font-style: italic; color: var(--ink-soft); }
-
-.acts { margin-bottom: clamp(4rem, 8vw, 6rem); }
-.acts-strip {
+.route {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: clamp(0.8rem, 2vw, 1.6rem);
-  align-items: end;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr);
+  gap: clamp(1.8rem, 4vw, 3.6rem);
+  align-items: start;
 }
-.act { display: flex; flex-direction: column; }
+.route-map { margin: 0; position: sticky; top: 4.5rem; }
 .act-open {
   appearance: none;
   display: block;
+  width: 100%;
   padding: 0;
   border: 0;
   background: none;
   cursor: zoom-in;
 }
 .act-open:focus-visible { outline: 2px solid var(--stamp); outline-offset: 4px; }
-.act img {
+.route-map img {
   width: 100%;
-  filter: drop-shadow(0 10px 12px rgba(60, 40, 15, 0.3));
+  filter: drop-shadow(0 14px 18px rgba(60, 40, 15, 0.35));
   transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-.act:nth-child(odd) img { transform: rotate(-1.2deg); }
-.act:nth-child(even) img { transform: rotate(1deg); }
-.act:hover img, .act-open:focus-visible img { transform: rotate(0) translateY(-6px) scale(1.02); }
-.act-no {
-  margin-top: 1rem;
+.act-open:hover img, .act-open:focus-visible img { transform: translateY(-4px) scale(1.01); }
+.route-map figcaption { color: var(--ink-soft); font-style: italic; }
+.route-text p { max-width: var(--measure); }
+.route-text .section-h { margin-bottom: 0.6rem; }
+.acts-list { margin: 1.4rem 0 1.6rem; border-top: 2px solid var(--ink); }
+.acts-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.42rem 0;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 1.18rem;
+}
+.acts-list .act-no {
+  flex: 0 0 4.2rem;
   font-family: var(--mono);
+  font-style: normal;
   font-size: 0.72rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--stamp);
 }
-.act-name { font-family: var(--display); font-style: italic; font-size: 1.15rem; line-height: 1.25; }
-@media (prefers-reduced-motion: reduce) { .act img { transition: none; } }
-
-.plate-paper { max-width: 56rem; margin: 0 auto clamp(4rem, 8vw, 6rem); }
-.plate-paper img {
-  border: 10px solid #1a1410;
-  box-shadow: 0 24px 40px -20px rgba(60, 40, 15, 0.6);
-}
-.plate-paper figcaption { color: var(--ink-soft); font-style: italic; }
-
-/* how to play */
-.play-grid {
+.legend {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(1.5rem, 5vw, 4.5rem);
-  margin-top: 1.6rem;
-  border-top: 2px solid var(--ink);
-  padding-top: 1.6rem;
+  gap: 0.7rem 1.4rem;
+  margin: 0 0 2.6rem;
 }
-.play-item { position: relative; }
-.play-label {
-  margin-bottom: 0.6rem;
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--stamp);
-}
+.legend li { display: flex; align-items: center; gap: 0.7rem; font-size: 0.9em; line-height: 1.3; color: var(--ink-soft); }
+.legend img { width: 2.3rem; flex: 0 0 2.3rem; }
+.legend b { display: block; font-weight: 600; color: var(--ink); }
+.play { padding-top: 1.4rem; border-top: 2px solid var(--ink); }
+.play .section-h { margin-bottom: 0.6rem; }
+.play-source { font-size: 0.92em; color: var(--ink-soft); }
+@media (prefers-reduced-motion: reduce) { .route-map img { transition: none; } }
+
 .game .links a { color: var(--ink); }
 .game .link-primary { color: var(--stamp); }
 .game a:not(.link-primary) { text-decoration-color: rgba(42, 33, 25, 0.45); }
@@ -1037,15 +1048,15 @@ figcaption {
 .colophon-inner {
   max-width: 58rem;
   margin: 0 auto;
-  padding: clamp(5rem, 10vw, 7rem) clamp(1.2rem, 4vw, 3rem) 3rem;
+  padding: clamp(3.4rem, 6vw, 4.6rem) clamp(1.2rem, 4vw, 3rem) 2.4rem;
   text-align: center;
 }
 .colophon-emblem { width: 4.2rem; margin: 0 auto 1rem; opacity: 0.9; }
 .colophon-title {
-  margin: 0 0 0.6rem;
+  margin: 0 0 0.4rem;
   font-family: var(--caps);
   font-weight: 400;
-  font-size: 2rem;
+  font-size: 1.8rem;
   letter-spacing: 0.08em;
   color: var(--moon);
 }
@@ -1086,7 +1097,7 @@ figcaption {
 .mail .mail-text { font-size: 0.95em; color: var(--moon); white-space: normal; overflow-wrap: anywhere; }
 
 .colophon .colophon-end {
-  margin: 3.5rem 0 0;
+  margin: 2.4rem 0 0;
   padding-top: 1.6rem;
   border-top: 1px solid var(--hairline);
   font-family: var(--mono);
@@ -1184,20 +1195,8 @@ figcaption {
   .register-sheet { max-width: 34rem; justify-self: center; width: 100%; }
   .deck { display: none; }
   .cardhand { --card-w: clamp(8.6rem, 30vw, 11rem); }
-  .acts-strip {
-    grid-template-columns: none;
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(11.5rem, 42%);
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    padding: 0.5rem 0.2rem 1.4rem;
-    margin: 0 calc(-1 * clamp(1.2rem, 4vw, 3rem));
-    padding-left: clamp(1.2rem, 4vw, 3rem);
-    padding-right: clamp(1.2rem, 4vw, 3rem);
-    scroll-padding-left: clamp(1.2rem, 4vw, 3rem);
-  }
-  .act { scroll-snap-align: start; }
-  .play-grid { grid-template-columns: minmax(0, 1fr); }
+  .route { grid-template-columns: minmax(0, 1fr); }
+  .route-map { position: static; max-width: 26rem; width: 100%; margin: 0 auto; }
   .colophon-cols { grid-template-columns: minmax(0, 1fr); }
 }
 
@@ -1226,20 +1225,20 @@ figcaption {
    ==================================================================== */
 
 .lightbox {
-  width: min(96vw, 60rem);
-  max-height: 94vh;
+  width: min(96vw, 48rem);
+  max-height: 96vh;
   padding: 1.2rem 1.2rem 1rem;
   border: 0;
   background: transparent;
   color: var(--paper);
-  overflow: visible;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 .lightbox::backdrop { background: rgba(8, 7, 5, 0.88); backdrop-filter: blur(2px); }
 .lightbox figure { margin: 0; display: flex; flex-direction: column; align-items: center; }
 .lightbox-img {
-  max-height: calc(94vh - 5rem);
-  width: auto;
-  max-width: 100%;
+  width: min(44rem, 100%);
+  height: auto;
   filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.6));
 }
 .lightbox figcaption {
